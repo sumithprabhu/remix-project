@@ -417,7 +417,7 @@ export function parseFunctionParams (params) {
           i = j
         }
         // Throw error if end of params string is arrived but couldn't get end quote
-        if (!endQuoteIndex && j === params.length - 1) {
+        if (!endQuoteIndex && j >= params.length - 1) {
           throw new Error('invalid params')
         }
       }
@@ -433,7 +433,7 @@ export function parseFunctionParams (params) {
           bracketCount--
         }
         // Throw error if end of params string is arrived but couldn't get end of tuple
-        if (bracketCount !== 0 && j === params.length - 1) {
+        if (bracketCount !== 0 && j >= params.length - 1) {
           throw new Error('invalid tuple params')
         }
         if (bracketCount === 0) break

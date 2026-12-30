@@ -154,6 +154,19 @@ async function testInvalidTupleInput (st, params) {
 
 /* tape *********************************************************** */
 
+tape('(TxFormat.parseFunctionParams) - should throw when the params end with an opening quote or bracket', function (t) {
+  t.plan(7)
+  t.throws(() => txFormat.parseFunctionParams('"'), /invalid params/)
+  t.throws(() => txFormat.parseFunctionParams('hello"'), /invalid params/)
+  t.throws(() => txFormat.parseFunctionParams('"hello""'), /invalid params/)
+  t.throws(() => txFormat.parseFunctionParams('['), /invalid tuple params/)
+  t.throws(() => txFormat.parseFunctionParams('1, ['), /invalid tuple params/)
+  t.deepEqual(txFormat.parseFunctionParams('""'), [''])
+  t.deepEqual(txFormat.parseFunctionParams('1, []'), ['1', []])
+})
+
+/* tape *********************************************************** */
+
 tape('(TxFormat.buildData and link library (standard way))', async function (t) {
   t.plan(4)
   const compileData = compiler.compile(compilerInput(deploySimpleLib))
